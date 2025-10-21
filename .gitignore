@@ -1,0 +1,51 @@
+# Virtual environment
+.venv/
+env/
+venv/
+
+# Byte-code files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# IDE-specific files
+.idea/
+.vscode/
+*.swp
+*.bak
+*.swo
+*.DS_Store # macOS specific
+
+# Database files
+*.sqlite3
+*.db
+test_db.db # Example for a test database
+
+# Logs and temporary files
+logs/
+*.log
+tmp/
+.pytest_cache/
+
+# Environment variables and sensitive data
+.env
+.env.*
+config.ini
+secrets.py
+*.key
+*.pem
+
+# Build and distribution
+dist/
+build/
+*.egg-info/
+.pytest_cache/
+htmlcov/
+.coverage
+
+# Jupyter Notebook files (if used)
+.ipynb_checkpoints/
+
+# Other common files
+Thumbs.db # Windows specific
