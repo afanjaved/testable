@@ -49,3 +49,7 @@ htmlcov/
 
 # Other common files
 Thumbs.db # Windows specific
+
+# Uploaded files
+resumes/
+uploads/
