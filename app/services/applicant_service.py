@@ -111,7 +111,7 @@ def get_all_applicants(db: Session, skip: int = 0, limit: int = 100):
     return db.query(Applicant).offset(skip).limit(limit).all()
 
 
-def update_applicant_resume(
+async def update_applicant_resume(
     db: Session,
     applicant_id: uuid.UUID,
     resume_file: UploadFile
@@ -129,7 +129,7 @@ def update_applicant_resume(
     file_path = os.path.join(UPLOAD_DIR, unique_filename)
     
     # Read and save file
-    file_content = resume_file.file.read()
+    file_content = await resume_file.read()
     with open(file_path, "wb") as f:
         f.write(file_content)
     
