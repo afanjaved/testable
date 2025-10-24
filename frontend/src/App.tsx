@@ -9,6 +9,7 @@ import { Questions } from './pages/Questions';
 import { Tests } from './pages/Tests';
 import { Scores } from './pages/Scores';
 import { Leaderboard } from './pages/Leaderboard';
+import { TestPage } from './pages/TestPage';
 
 function App() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -19,25 +20,30 @@ function App() {
 
   return (
     <Router>
-      <div className="min-h-screen bg-gray-50">
-        <Header onMenuToggle={handleMenuToggle} />
-        <Sidebar 
-          isOpen={sidebarOpen} 
-          onClose={() => setSidebarOpen(false)}
-        />
-        <main className="flex-1">
-          <Routes>
-            <Route path="/" element={<Navigate to="/dashboard" replace />} />
-            <Route path="/dashboard" element={<Dashboard />} />
-            <Route path="/applicants" element={<Applicants />} />
-            <Route path="/job-roles" element={<JobRoles />} />
-            <Route path="/questions" element={<Questions />} />
-            <Route path="/tests" element={<Tests />} />
-            <Route path="/scores" element={<Scores />} />
-            <Route path="/leaderboard" element={<Leaderboard />} />
-          </Routes>
-        </main>
-      </div>
+      <Routes>
+        <Route path="/test" element={<TestPage />} />
+        <Route path="/*" element={
+          <div className="min-h-screen bg-gray-50">
+            <Header onMenuToggle={handleMenuToggle} />
+            <Sidebar 
+              isOpen={sidebarOpen} 
+              onClose={() => setSidebarOpen(false)}
+            />
+            <main className="flex-1">
+              <Routes>
+                <Route path="/" element={<Navigate to="/dashboard" replace />} />
+                <Route path="/dashboard" element={<Dashboard />} />
+                <Route path="/applicants" element={<Applicants />} />
+                <Route path="/job-roles" element={<JobRoles />} />
+                <Route path="/questions" element={<Questions />} />
+                <Route path="/tests" element={<Tests />} />
+                <Route path="/scores" element={<Scores />} />
+                <Route path="/leaderboard" element={<Leaderboard />} />
+              </Routes>
+            </main>
+          </div>
+        } />
+      </Routes>
     </Router>
   );
 }
